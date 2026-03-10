@@ -1,0 +1,17 @@
+import requests
+import bs4
+
+#idk the answer is wrong
+
+id=3208257
+def get_property_data(ID):
+    url = "https://www.28hse.com/en/rent/residential/property-{}".format(id)
+    headers = {"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"}
+    response = requests.get(url, headers=headers)
+    htmlContent = response.text
+    html = bs4.BeautifulSoup(htmlContent, 'html.parser')
+    header = html.find("div", class_="ui large message").find("div", class_ = "header").text.strip()
+    price = html.find("div", class_="pairValue price green").text.strip()
+    estate = html.find("td", stringVal = "Estate").find_next_sibling().find("div", class_ = "pair").text.strip()
+    return header, price, estate
+print(get_property_data(id))
